@@ -110,7 +110,7 @@ html, body, #app {
 }
 
 .flip-pane {
-  padding: 20px 24px 16px;
+  padding: 14px 24px;
 }
 
 .flip-pane-header {
@@ -161,29 +161,28 @@ html, body, #app {
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Notation animation ──────────────────────────── */
+/* ── Grand staff wrapper ─────────────────────────── */
+.grand-staff-wrapper {
+  padding: 0 24px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
 @keyframes flipIn {
-  from { opacity: 0; transform: perspective(600px) rotateX(-20deg) translateY(-6px); }
+  from { opacity: 0; transform: perspective(600px) rotateX(-12deg) translateY(-4px); }
   to   { opacity: 1; transform: perspective(600px) rotateX(0deg)   translateY(0); }
 }
 
-.flip-notation {
+.grand-staff {
   animation: flipIn 0.22s ease-out;
-  transform-origin: top center;
+  transform-origin: center center;
 }
 
 .flip-card-label {
   font-size: 11px;
   font-style: italic;
   color: var(--ink3);
-  margin-top: 8px;
-  text-align: center;
-}
-
-.flip-divider {
-  height: 1px;
-  background: var(--rule);
-  margin: 12px 0;
+  margin-left: 6px;
 }
 
 /* ── Controls ────────────────────────────────────── */

@@ -184,6 +184,10 @@ export function useAudioEngine() {
   }, [])
 
   const play = useCallback((rh: RhythmCard, lh: RhythmCard, bpm: number, metronome: boolean) => {
+    // Stop any existing scheduler before starting a new one
+    isPlayingRef.current = false
+    if (timerRef.current) { clearTimeout(timerRef.current); timerRef.current = null }
+
     rhRef.current        = rh
     lhRef.current        = lh
     bpmRef.current       = bpm
@@ -191,7 +195,7 @@ export function useAudioEngine() {
     isPlayingRef.current = true
 
     const ctx = getCtx()
-    nextBarRef.current = ctx.currentTime + 0.08
+    nextBarRef.current = ctx.currentTime + 0.1
     runScheduler()
   }, [runScheduler])
 

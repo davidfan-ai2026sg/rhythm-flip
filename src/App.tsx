@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { FlipPane } from './components/FlipPane'
+import { GrandStaffDisplay } from './components/GrandStaffDisplay'
 import { PATTERNS_44, PATTERNS_34 } from './data/patterns'
 import { useAudioEngine } from './hooks/useAudioEngine'
 
@@ -9,6 +10,7 @@ export default function App() {
   const [timeSig, setTimeSig]          = useState<TimeSig>('4/4')
   const [rhIdx, setRhIdx]              = useState(0)
   const [lhIdx, setLhIdx]              = useState(3)
+  const [flipKey, setFlipKey]          = useState(0)
   const [bpm, setBpmState]             = useState(80)
   const [metronome, setMetronomeState] = useState(true)
   const [rhOn, setRhOnState]           = useState(true)
@@ -81,14 +83,18 @@ export default function App() {
           cards={pool}
           index={rhIdx}
           onIndexChange={setRhIdx}
+          onFlip={() => setFlipKey(k => k + 1)}
         />
-        <div className="flip-divider" />
+        <div className="grand-staff-wrapper">
+          <GrandStaffDisplay rhCard={rhCard} lhCard={lhCard} flipKey={flipKey} />
+        </div>
         <FlipPane
           label="Left Hand"
           accentColor="var(--green)"
           cards={pool}
           index={lhIdx}
           onIndexChange={setLhIdx}
+          onFlip={() => setFlipKey(k => k + 1)}
         />
       </div>
 
