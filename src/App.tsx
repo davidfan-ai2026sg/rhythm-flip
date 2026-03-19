@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback } from 'react'
 import { FlipPane } from './components/FlipPane'
 import { GrandStaffDisplay } from './components/GrandStaffDisplay'
-import { PATTERNS_44, PATTERNS_34 } from './data/patterns'
+import { PATTERNS_44, PATTERNS_34, PATTERNS_68 } from './data/patterns'
 import { useAudioEngine } from './hooks/useAudioEngine'
 
-type TimeSig = '4/4' | '3/4'
+type TimeSig = '4/4' | '3/4' | '6/8'
 
 export default function App() {
   const [timeSig, setTimeSig]          = useState<TimeSig>('4/4')
@@ -19,7 +19,7 @@ export default function App() {
 
   const { play, stop, setPatterns, setBpm, setMetronome, setRhOn, setLhOn, getPlaybackInfo } = useAudioEngine()
 
-  const pool = timeSig === '4/4' ? PATTERNS_44 : PATTERNS_34
+  const pool = timeSig === '4/4' ? PATTERNS_44 : timeSig === '3/4' ? PATTERNS_34 : PATTERNS_68
   const rhCard = pool[rhIdx]
   const lhCard = pool[lhIdx]
 
@@ -72,6 +72,10 @@ export default function App() {
             className={`btn-ghost${timeSig === '3/4' ? ' btn-ghost--on' : ''}`}
             onClick={() => switchTimeSig('3/4')}
           >3/4</button>
+          <button
+            className={`btn-ghost${timeSig === '6/8' ? ' btn-ghost--on' : ''}`}
+            onClick={() => switchTimeSig('6/8')}
+          >6/8</button>
         </div>
       </div>
 

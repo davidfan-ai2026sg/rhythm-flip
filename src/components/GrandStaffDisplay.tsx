@@ -105,9 +105,10 @@ export function GrandStaffDisplay({ rhCard, lhCard, flipKey, isPlaying, getPlayb
       height: stave2.getYForLine(4) - stave1.getYForLine(0) + 16,
     }
 
-    // Beams
+    // Beams — use dur field so the filter works for all time signatures
     const beamable = (notes: StaveNote[], card: RhythmCard) =>
-      notes.filter((_, i) => !card.notes[i].rest && card.notes[i].beats <= 0.5)
+      notes.filter((_, i) => !card.notes[i].rest &&
+        (card.notes[i].dur === '8' || card.notes[i].dur === '16'))
     ;[...Beam.generateBeams(beamable(rhNotes, rhCard)),
       ...Beam.generateBeams(beamable(lhNotes, lhCard))]
       .forEach(b => b.setContext(ctx).draw())

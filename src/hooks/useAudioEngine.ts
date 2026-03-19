@@ -118,8 +118,8 @@ function scheduleBar(
   rhOn: boolean,
   lhOn: boolean,
 ): number {
-  const beatDur = 60 / bpm
-  const [beats] = rh.timeSig
+  const [beats, beatValue] = rh.timeSig
+  const beatDur = (60 / bpm) * (4 / beatValue)   // seconds per beat-unit
   const barDur  = beats * beatDur
 
   let t = 0
@@ -222,8 +222,8 @@ export function useAudioEngine() {
     if (!ctxRef.current || !isPlayingRef.current) return null
     const rh = rhRef.current
     if (!rh) return null
-    const [beats] = rh.timeSig
-    const barDur = beats * 60 / bpmRef.current
+    const [beats, beatValue] = rh.timeSig
+    const barDur = beats * (60 / bpmRef.current) * (4 / beatValue)
     return {
       ctx: ctxRef.current,
       firstBarStart: firstBarStartRef.current,
