@@ -144,10 +144,11 @@ function scheduleBar(
 }
 
 export function useAudioEngine() {
-  const ctxRef        = useRef<AudioContext | null>(null)
-  const timerRef      = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const nextBarRef    = useRef(0)
-  const isPlayingRef  = useRef(false)
+  const ctxRef           = useRef<AudioContext | null>(null)
+  const timerRef         = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const nextBarRef       = useRef(0)
+  const isPlayingRef     = useRef(false)
+  const firstBarStartRef = useRef(0)
 
   const rhRef         = useRef<RhythmCard | null>(null)
   const lhRef         = useRef<RhythmCard | null>(null)
@@ -196,6 +197,7 @@ export function useAudioEngine() {
 
     const ctx = getCtx()
     nextBarRef.current = ctx.currentTime + 0.1
+    firstBarStartRef.current = nextBarRef.current
     runScheduler()
   }, [runScheduler])
 
@@ -215,5 +217,20 @@ export function useAudioEngine() {
   const setRhOn      = useCallback((on: boolean)  => { rhOnRef.current = on }, [])
   const setLhOn      = useCallback((on: boolean)  => { lhOnRef.current = on }, [])
 
-  return { play, stop, setPatterns, setBpm, setMetronome, setRhOn, setLhOn }
+  // Returns timing info for cursor animation; all values from refs so this is stable
+  const getPlaybackInfo = useCallback(() => {
+    if (!ctxRef.current || !isPlayingRef.current) return null
+    const rh = rhRef.current
+    if (!rh) return null
+    const [beats] = rh.timeSig
+    const barDur = beats * 60 / bpmRef.current
+    return {
+      ctx: ctxRef.current,
+      firstBarStart: firstBarStartRef.current,
+      barDur,
+      beats,
+    }
+  }, [])
+
+  return { play, stop, setPatterns, setBpm, setMetronome, setRhOn, setLhOn, getPlaybackInfo }
 }

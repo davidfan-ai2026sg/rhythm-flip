@@ -17,7 +17,7 @@ export default function App() {
   const [lhOn, setLhOnState]           = useState(true)
   const [isPlaying, setIsPlaying]      = useState(false)
 
-  const { play, stop, setPatterns, setBpm, setMetronome, setRhOn, setLhOn } = useAudioEngine()
+  const { play, stop, setPatterns, setBpm, setMetronome, setRhOn, setLhOn, getPlaybackInfo } = useAudioEngine()
 
   const pool = timeSig === '4/4' ? PATTERNS_44 : PATTERNS_34
   const rhCard = pool[rhIdx]
@@ -86,7 +86,13 @@ export default function App() {
           onFlip={() => setFlipKey(k => k + 1)}
         />
         <div className="grand-staff-wrapper">
-          <GrandStaffDisplay rhCard={rhCard} lhCard={lhCard} flipKey={flipKey} />
+          <GrandStaffDisplay
+            rhCard={rhCard}
+            lhCard={lhCard}
+            flipKey={flipKey}
+            isPlaying={isPlaying}
+            getPlaybackInfo={getPlaybackInfo}
+          />
         </div>
         <FlipPane
           label="Left Hand"
