@@ -1,0 +1,247 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --paper:   #f9f6ef;
+  --white:   #ffffff;
+  --ink:     #1a1201;
+  --ink2:    #4a4030;
+  --ink3:    #8a7a60;
+  --rule:    #d4c9aa;
+  --blue:    #1d4ed8;
+  --blue-lt: #dbeafe;
+  --green:   #15803d;
+  --red:     #b91c1c;
+  --gold:    #a16207;
+  --shadow:  0 2px 12px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.07);
+}
+
+html, body, #app {
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.serif { font-family: 'IM Fell English', Georgia, serif; }
+
+/* ── Layout ─────────────────────────────────────── */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 48px;
+  gap: 16px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 680px;
+}
+
+/* ── Top bar ─────────────────────────────────────── */
+.topbar {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-title {
+  font-size: 24px;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+/* ── Buttons ─────────────────────────────────────── */
+.btn-ghost {
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--ink2);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.12s, color 0.12s;
+}
+.btn-ghost:hover { background: var(--paper); color: var(--ink); }
+.btn-ghost--on {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.btn-ghost--on:hover { background: var(--ink2); }
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.btn-primary {
+  background: var(--blue);
+  border: none;
+  border-radius: 4px;
+  padding: 9px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  font-family: inherit;
+  transition: background 0.12s, transform 0.08s;
+}
+.btn-primary:hover  { background: #1e40af; }
+.btn-primary:active { transform: scale(0.97); }
+.btn-primary--stop  { background: #b91c1c; }
+.btn-primary--stop:hover { background: #991b1b; }
+
+/* ── Flip book ───────────────────────────────────── */
+.flip-book {
+  overflow: hidden;
+}
+
+.flip-pane {
+  padding: 20px 24px 16px;
+}
+
+.flip-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.notation-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink3);
+}
+
+.notation-label .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.level-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 1px 6px;
+  text-transform: uppercase;
+}
+
+.flip-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flip-counter {
+  font-size: 12px;
+  color: var(--ink3);
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Notation animation ──────────────────────────── */
+@keyframes flipIn {
+  from { opacity: 0; transform: perspective(600px) rotateX(-20deg) translateY(-6px); }
+  to   { opacity: 1; transform: perspective(600px) rotateX(0deg)   translateY(0); }
+}
+
+.flip-notation {
+  animation: flipIn 0.22s ease-out;
+  transform-origin: top center;
+}
+
+.flip-card-label {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--ink3);
+  margin-top: 8px;
+  text-align: center;
+}
+
+.flip-divider {
+  height: 1px;
+  background: var(--rule);
+  margin: 12px 0;
+}
+
+/* ── Controls ────────────────────────────────────── */
+.controls-card {
+  padding: 14px 20px;
+}
+
+.controls-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Track checkboxes group */
+.track-toggles {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-right: auto;
+}
+
+.track-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--ink2);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.track-toggle input { accent-color: currentColor; cursor: pointer; }
+
+/* BPM — compact inline, does not stretch */
+.bpm-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bpm-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--ink3);
+}
+
+.bpm-slider {
+  width: 80px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.bpm-value {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 28px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink2);
+}
